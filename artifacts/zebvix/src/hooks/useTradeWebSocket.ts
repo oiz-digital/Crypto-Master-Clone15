@@ -82,8 +82,13 @@ export function useTradeWebSocket(symbol: string): TradeWsData {
         const sym = symbolRef.current;
         socket.send(JSON.stringify({
           type: "subscribe",
-          channels: ["ticker", "orderbook", "trades", "orders", "notification"],
-          symbol: sym,
+          channels: [
+            `ticker@${sym}`,
+            `depth@${sym}@20`,
+            `trade@${sym}`,
+            "orders",
+            "notification",
+          ],
         }));
         heartbeatTimer.current = setInterval(() => {
           if (socket.readyState === WebSocket.OPEN) {
@@ -156,8 +161,15 @@ export function useTradeWebSocket(symbol: string): TradeWsData {
 
   useEffect(() => {
     if (ws.current?.readyState === WebSocket.OPEN) {
-      ws.current.send(JSON.stringify({ type: "unsubscribe", channels: ["ticker", "orderbook", "trades"] }));
-      ws.current.send(JSON.stringify({ type: "subscribe", channels: ["ticker", "orderbook", "trades"], symbol }));
+      const prev = symbolRef.current;
+      ws.current.send(JSON.stringify({
+        type: "unsubscribe",
+        channels: [`ticker@${prev}`, `depth@${prev}@20`, `trade@${prev}`],
+      }));
+      ws.current.send(JSON.stringify({
+        type: "subscribe",
+        channels: [`ticker@${symbol}`, `depth@${symbol}@20`, `trade@${symbol}`],
+      }));
     }
     setTicker(null);
     setOrderBook(null);

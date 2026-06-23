@@ -1,0 +1,814 @@
+# Zebvix Exchange Enterprise Prompt 16
+# Enterprise Global Design System + UI Kit + Component Library + Theme Engine
+
+Continue the existing Zebvix Exchange project.
+
+Do NOT regenerate previous modules.
+
+Build the complete Enterprise Design System for the entire Zebvix ecosystem.
+
+This Design System must become the single source of truth for every application.
+
+Integrate seamlessly with Prompts 1–15.
+
+Generate production-quality code only.
+
+Do NOT copy Binance, Bybit, OKX, Coinbase or any existing design.
+
+Create a completely original premium Zebvix visual identity.
+
+====================================================
+MAIN OBJECTIVE
+====================================================
+
+Create one unified design language for
+
+User Panel
+
+Admin Panel
+
+Flutter Mobile
+
+Tablet
+
+Desktop
+
+Future Applications
+
+Future APIs Documentation
+
+Future Merchant Panel
+
+Future Institutional Dashboard
+
+====================================================
+DESIGN PRINCIPLES
+====================================================
+
+Modern Fintech
+
+Minimal
+
+Premium
+
+Professional
+
+Clean
+
+Luxury
+
+Elegant
+
+Fast
+
+Accessible
+
+Consistent
+
+Scalable
+
+====================================================
+DESIGN LANGUAGE
+====================================================
+
+Original Zebvix Identity
+
+Rounded Corners
+
+Glassmorphism
+
+Soft Shadows
+
+Premium Elevation
+
+Gradient System
+
+Modern Cards
+
+Floating Panels
+
+Premium Tables
+
+Advanced Charts
+
+Micro Animations
+
+====================================================
+THEME ENGINE
+====================================================
+
+Support
+
+Dark Theme
+
+Light Theme
+
+System Theme
+
+Auto Theme
+
+High Contrast
+
+Custom Brand Theme
+
+Enterprise Theme
+
+Festival Theme Ready
+
+====================================================
+ADMIN THEME CONTROL
+====================================================
+
+Everything configurable.
+
+Primary Color
+
+Secondary Color
+
+Accent Color
+
+Success Color
+
+Warning Color
+
+Danger Color
+
+Info Color
+
+Sidebar Style
+
+Header Style
+
+Footer Style
+
+Card Radius
+
+Button Radius
+
+Table Radius
+
+Animation Speed
+
+Glass Effect
+
+Blur
+
+Opacity
+
+Typography
+
+Icons
+
+Spacing
+
+====================================================
+COLOR SYSTEM
+====================================================
+
+Create
+
+Gray Scale
+
+Primary Palette
+
+Secondary Palette
+
+Neutral Palette
+
+Semantic Colors
+
+Trading Colors
+
+Buy Color
+
+Sell Color
+
+PnL Positive
+
+PnL Negative
+
+Warning
+
+Error
+
+Success
+
+Info
+
+Background Levels
+
+Surface Levels
+
+====================================================
+TYPOGRAPHY
+====================================================
+
+Create
+
+Display
+
+Heading
+
+Title
+
+Subtitle
+
+Body
+
+Caption
+
+Label
+
+Code Font
+
+Number Font
+
+Financial Font
+
+Responsive Typography
+
+====================================================
+GRID SYSTEM
+====================================================
+
+4px Grid
+
+8px Grid
+
+12 Column Layout
+
+Responsive Grid
+
+Spacing Tokens
+
+====================================================
+SPACING SYSTEM
+====================================================
+
+Tiny
+
+Small
+
+Medium
+
+Large
+
+XL
+
+2XL
+
+3XL
+
+Dynamic Spacing
+
+====================================================
+ICON SYSTEM
+====================================================
+
+Professional SVG Icons
+
+Filled
+
+Outlined
+
+Rounded
+
+Trading Icons
+
+Wallet Icons
+
+Security Icons
+
+Admin Icons
+
+====================================================
+BUTTON SYSTEM
+====================================================
+
+Primary
+
+Secondary
+
+Outline
+
+Ghost
+
+Link
+
+Danger
+
+Success
+
+Loading
+
+Disabled
+
+Icon Button
+
+Floating Button
+
+Split Button
+
+Dropdown Button
+
+====================================================
+FORM COMPONENTS
+====================================================
+
+Input
+
+Password
+
+OTP
+
+Textarea
+
+Checkbox
+
+Radio
+
+Toggle
+
+Slider
+
+Date Picker
+
+Time Picker
+
+Currency Input
+
+Search
+
+Tags
+
+Autocomplete
+
+====================================================
+DATA COMPONENTS
+====================================================
+
+Professional Table
+
+Virtual Table
+
+Tree Table
+
+Advanced Pagination
+
+Sorting
+
+Filtering
+
+Export
+
+Resizable Columns
+
+Sticky Header
+
+Sticky Columns
+
+====================================================
+NAVIGATION
+====================================================
+
+Sidebar
+
+Top Navigation
+
+Bottom Navigation
+
+Mega Menu
+
+Breadcrumb
+
+Tabs
+
+Accordion
+
+Command Palette
+
+Search Bar
+
+====================================================
+CARD SYSTEM
+====================================================
+
+Market Card
+
+Wallet Card
+
+Portfolio Card
+
+Statistics Card
+
+Chart Card
+
+Glass Card
+
+====================================================
+MODALS
+====================================================
+
+Confirmation
+
+Alert
+
+Information
+
+Trading Confirmation
+
+Withdrawal Confirmation
+
+KYC Dialog
+
+Responsive Modal
+
+====================================================
+CHARTS
+====================================================
+
+Line Chart
+
+Area Chart
+
+Bar Chart
+
+Candlestick
+
+Depth Chart
+
+Pie Chart
+
+Donut Chart
+
+Portfolio Chart
+
+Revenue Chart
+
+Analytics Chart
+
+====================================================
+LOADING STATES
+====================================================
+
+Skeleton
+
+Progress Bar
+
+Spinner
+
+Shimmer
+
+Number Animation
+
+====================================================
+EMPTY STATES
+====================================================
+
+No Orders
+
+No Trades
+
+No Wallet
+
+No Notifications
+
+No Search Results
+
+No History
+
+====================================================
+ERROR STATES
+====================================================
+
+404
+
+403
+
+500
+
+Network Error
+
+API Error
+
+Retry
+
+Reconnect
+
+====================================================
+NOTIFICATIONS
+====================================================
+
+Toast
+
+Snackbar
+
+Modal
+
+Inline Alert
+
+Floating Notification
+
+====================================================
+ANIMATIONS
+====================================================
+
+Page Transition
+
+Route Transition
+
+Hover
+
+Scroll
+
+Fade
+
+Slide
+
+Scale
+
+Loading
+
+Micro Interactions
+
+Apple-Level Motion
+
+60 FPS
+
+====================================================
+RESPONSIVE
+====================================================
+
+Desktop
+
+Ultra Wide
+
+Laptop
+
+Tablet
+
+Foldable
+
+Android
+
+iPhone
+
+Landscape
+
+Portrait
+
+====================================================
+ACCESSIBILITY
+====================================================
+
+WCAG Ready
+
+Screen Reader
+
+ARIA
+
+Keyboard Navigation
+
+Focus Management
+
+Color Contrast
+
+Reduced Motion
+
+====================================================
+PERFORMANCE
+====================================================
+
+Code Splitting
+
+Tree Shaking
+
+Lazy Loading
+
+Dynamic Import
+
+Virtual Lists
+
+Optimized Rendering
+
+====================================================
+DESIGN TOKENS
+====================================================
+
+Colors
+
+Typography
+
+Spacing
+
+Border Radius
+
+Elevation
+
+Animation
+
+Opacity
+
+Blur
+
+Breakpoints
+
+Icons
+
+====================================================
+ADMIN DESIGN CENTER
+====================================================
+
+Admin can configure
+
+Logo
+
+Dark Logo
+
+Light Logo
+
+Favicon
+
+Primary Color
+
+Secondary Color
+
+Accent Color
+
+Fonts
+
+Animations
+
+Glass Effect
+
+Button Style
+
+Sidebar Style
+
+Card Style
+
+Table Style
+
+Chart Style
+
+Theme
+
+Layout
+
+Brand Identity
+
+====================================================
+COMPONENT LIBRARY
+====================================================
+
+Generate reusable components.
+
+Buttons
+
+Cards
+
+Tables
+
+Charts
+
+Forms
+
+Dialogs
+
+Notifications
+
+Navigation
+
+Widgets
+
+Charts
+
+Trading Components
+
+Wallet Components
+
+Admin Components
+
+====================================================
+DOCUMENTATION
+====================================================
+
+Generate
+
+Component Documentation
+
+Design Guidelines
+
+Color Guide
+
+Typography Guide
+
+Spacing Guide
+
+Icon Guide
+
+Animation Guide
+
+Developer Guide
+
+====================================================
+DATABASE
+====================================================
+
+Create
+
+theme_settings
+
+design_tokens
+
+branding
+
+ui_preferences
+
+layout_settings
+
+component_settings
+
+Everything
+
+UUID
+
+Indexes
+
+Audit Fields
+
+====================================================
+REST API
+====================================================
+
+/api/v1/theme
+
+/api/v1/design
+
+/api/v1/branding
+
+/api/v1/layout
+
+/api/v1/admin/theme
+
+/api/v1/admin/design
+
+====================================================
+TESTING
+====================================================
+
+Visual Regression Tests
+
+Accessibility Tests
+
+Responsive Tests
+
+Performance Tests
+
+Theme Tests
+
+====================================================
+DELIVERABLES
+====================================================
+
+Generate
+
+Complete Enterprise Design System
+
+Reusable UI Kit
+
+Component Library
+
+Theme Engine
+
+Dark Theme
+
+Light Theme
+
+Admin Theme Manager
+
+Flutter Theme
+
+Next.js Theme
+
+Documentation
+
+====================================================
+IMPORTANT
+====================================================
+
+Generate only enterprise production-quality code.
+
+Do not generate demo UI.
+
+Do not copy any existing exchange.
+
+Create an original Zebvix Design Language.
+
+Everything must integrate with Prompts 1–15.
+
+Everything must be configurable from the Admin Panel.
+
+Maintain consistency across Web, Admin, Flutter, future Desktop Apps, Institutional Platform and future Zebvix ecosystem products.
+
+The final result must establish Zebvix as a premium global fintech brand with a consistent, scalable and maintainable design system.

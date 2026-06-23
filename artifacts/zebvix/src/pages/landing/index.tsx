@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { UserLayout } from "@/components/layout/UserLayout";
 import { useGetMarketOverview, useGetTrendingCoins, useListTickers } from "@workspace/api-client-react";
+import { useMarketWebSocket } from "@/hooks/useMarketWebSocket";
 import { formatPrice, formatChange, formatVolume, getChangeClass } from "@/lib/format";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
@@ -35,12 +36,15 @@ const ROADMAP = [
 export default function LandingPage() {
   const { data: overview, isLoading: loadingOverview } = useGetMarketOverview();
   const { data: trending, isLoading: loadingTrending } = useGetTrendingCoins();
-  const { data: tickers, isLoading: loadingTickers } = useListTickers({ query: { refetchInterval: 5000 } as any });
+  const { data: seedTickers } = useListTickers();
+  const { tickerArray: wsTickers, connected: wsConnected } = useMarketWebSocket();
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [email, setEmail] = useState("");
 
-  const topTickers = (tickers ?? []).slice(0, 12);
-  const heroTickers = (tickers ?? []).slice(0, 20);
+  const liveTickers = wsConnected && wsTickers.length > 0 ? wsTickers : (seedTickers ?? []);
+  const loadingTickers = !wsConnected && !seedTickers;
+  const topTickers = liveTickers.slice(0, 12);
+  const heroTickers = liveTickers.slice(0, 20);
   const gainers = (trending as any)?.topGainers ?? [];
   const losers = (trending as any)?.topLosers ?? [];
   const trendingList = (trending as any)?.trending ?? [];

@@ -1,0 +1,914 @@
+# Zebvix Exchange Enterprise Prompt 15
+# Enterprise Super Admin Panel + Exchange Operations Center (500+ Features)
+
+Continue the existing Zebvix Exchange project.
+
+Do NOT regenerate previous modules.
+
+Build the complete Enterprise Super Admin Platform.
+
+This is NOT a simple admin dashboard.
+
+This is the complete Exchange Operations Center from which the entire Zebvix Exchange can be managed.
+
+Everything must integrate seamlessly with Prompts 1–14.
+
+Everything must be configurable from the Admin Panel.
+
+Never hardcode business rules.
+
+Generate production-quality enterprise code only.
+
+====================================================
+MAIN OBJECTIVE
+====================================================
+
+Create a Super Admin Platform capable of managing every aspect of the exchange.
+
+Support
+
+Super Admin
+
+Admin
+
+Finance
+
+Compliance
+
+Support
+
+Marketing
+
+Developer
+
+Operations
+
+Security
+
+Custom Roles
+
+====================================================
+ENTERPRISE DASHBOARD
+====================================================
+
+Display in Real Time
+
+Total Users
+
+Online Users
+
+Verified Users
+
+Pending KYC
+
+Total Assets
+
+Exchange Holdings
+
+Insurance Fund
+
+Treasury Balance
+
+24H Volume
+
+Total Orders
+
+Orders/sec
+
+Trades/sec
+
+API Requests/sec
+
+WebSocket Connections
+
+Matching Engine Status
+
+Wallet Status
+
+Redis Status
+
+Database Status
+
+Queue Status
+
+Server Status
+
+Node Status
+
+CPU
+
+RAM
+
+Storage
+
+Bandwidth
+
+Health Score
+
+====================================================
+USER MANAGEMENT
+====================================================
+
+Create
+
+View User
+
+Edit User
+
+Suspend User
+
+Freeze User
+
+Unfreeze User
+
+Delete User
+
+Force Logout
+
+Reset Password
+
+Reset 2FA
+
+Reset API Keys
+
+Reset KYC
+
+View Devices
+
+View Sessions
+
+View Orders
+
+View Trades
+
+View Wallets
+
+View Ledger
+
+View Audit Logs
+
+Export User
+
+Merge Accounts Placeholder
+
+====================================================
+ROLE MANAGEMENT
+====================================================
+
+Super Admin
+
+Admin
+
+Finance
+
+Support
+
+Marketing
+
+Compliance
+
+Developer
+
+Operations
+
+Moderator
+
+Create Custom Roles
+
+Granular Permissions
+
+Permission Groups
+
+Role Templates
+
+====================================================
+KYC CENTER
+====================================================
+
+Pending
+
+Approved
+
+Rejected
+
+Manual Review
+
+Risk Review
+
+Document Viewer
+
+OCR Placeholder
+
+Face Match Placeholder
+
+Liveness Placeholder
+
+History
+
+Audit Trail
+
+====================================================
+MARKET MANAGEMENT
+====================================================
+
+Create Coin
+
+Edit Coin
+
+Delete Coin
+
+Enable Coin
+
+Disable Coin
+
+Trading Pair
+
+Tick Size
+
+Lot Size
+
+Precision
+
+Trading Status
+
+Maintenance
+
+Market Halt
+
+New Listing
+
+Delisting
+
+====================================================
+ORDER MANAGEMENT
+====================================================
+
+Live Orders
+
+Open Orders
+
+Cancelled Orders
+
+Rejected Orders
+
+Completed Orders
+
+Modify Order
+
+Cancel Order
+
+Force Cancel
+
+Replay Order
+
+====================================================
+TRADE MANAGEMENT
+====================================================
+
+Live Trades
+
+Trade History
+
+Trade Details
+
+Export
+
+Audit
+
+Replay
+
+====================================================
+MATCHING ENGINE CONTROL
+====================================================
+
+Enable
+
+Disable
+
+Restart
+
+Replay
+
+Recovery
+
+Heartbeat
+
+Snapshots
+
+Performance
+
+Latency
+
+Statistics
+
+====================================================
+WALLET MANAGEMENT
+====================================================
+
+Spot Wallet
+
+Funding Wallet
+
+Treasury
+
+Insurance
+
+Hot Wallet
+
+Warm Wallet
+
+Cold Wallet
+
+Credit
+
+Debit
+
+Freeze
+
+Unfreeze
+
+Transfer
+
+Settlement
+
+====================================================
+FINANCE CENTER
+====================================================
+
+Revenue
+
+Profit
+
+Loss
+
+Trading Fees
+
+Withdrawal Fees
+
+Listing Fees
+
+Treasury
+
+Insurance Fund
+
+Settlement
+
+Accounting
+
+Financial Reports
+
+====================================================
+TREASURY
+====================================================
+
+Treasury Dashboard
+
+Hot Wallet
+
+Warm Wallet
+
+Cold Wallet
+
+Sweep Rules
+
+Reserve
+
+Insurance Fund
+
+Emergency Wallet
+
+Transfer Logs
+
+====================================================
+BLOCKCHAIN CENTER
+====================================================
+
+Nodes
+
+RPC
+
+Explorer
+
+Deposit Queue
+
+Withdrawal Queue
+
+Gas
+
+Network Health
+
+Confirmations
+
+Coin Listing
+
+====================================================
+SECURITY CENTER
+====================================================
+
+Login Attempts
+
+Blocked IPs
+
+Whitelisted IPs
+
+Sessions
+
+Devices
+
+API Keys
+
+Security Events
+
+Country Blocking
+
+Risk Events
+
+====================================================
+RISK ENGINE
+====================================================
+
+Risk Rules
+
+Circuit Breaker
+
+Market Halt
+
+Exposure
+
+Position Limits
+
+Order Limits
+
+Risk Dashboard
+
+====================================================
+CRM
+====================================================
+
+Customer Profile
+
+Timeline
+
+Notes
+
+Tags
+
+Segments
+
+Support History
+
+VIP Status
+
+====================================================
+SUPPORT CENTER
+====================================================
+
+Tickets
+
+Departments
+
+Agents
+
+Escalation
+
+Priority
+
+Knowledge Base
+
+FAQ
+
+====================================================
+NOTIFICATION CENTER
+====================================================
+
+Email
+
+SMS
+
+Push
+
+Telegram
+
+Discord
+
+Slack
+
+Webhook
+
+Templates
+
+Broadcast
+
+Scheduling
+
+====================================================
+CMS
+====================================================
+
+Homepage
+
+Hero Banner
+
+Announcements
+
+Popup
+
+Blog
+
+Academy
+
+FAQ
+
+Terms
+
+Privacy
+
+Risk Disclosure
+
+Footer
+
+SEO
+
+====================================================
+MARKETING
+====================================================
+
+Campaigns
+
+Referral
+
+Coupons
+
+Bonuses
+
+Competitions
+
+Airdrops Placeholder
+
+Leaderboard
+
+====================================================
+ANALYTICS
+====================================================
+
+Revenue
+
+Trading
+
+Users
+
+Growth
+
+Retention
+
+Countries
+
+Devices
+
+Markets
+
+VIP
+
+Referrals
+
+====================================================
+REPORTS
+====================================================
+
+Revenue
+
+Finance
+
+Trading
+
+Orders
+
+Wallet
+
+Treasury
+
+KYC
+
+Referral
+
+Support
+
+Marketing
+
+System
+
+====================================================
+API CENTER
+====================================================
+
+REST APIs
+
+WebSocket APIs
+
+API Keys
+
+Rate Limits
+
+IP Whitelist
+
+API Logs
+
+Swagger
+
+OpenAPI
+
+====================================================
+SYSTEM SETTINGS
+====================================================
+
+Exchange Name
+
+Logo
+
+Favicon
+
+Theme
+
+Primary Color
+
+Secondary Color
+
+SMTP
+
+SMS
+
+Push
+
+Languages
+
+Currencies
+
+Timezone
+
+Maintenance
+
+Trading
+
+Referral
+
+KYC
+
+Deposit
+
+Withdrawal
+
+WebSocket
+
+API
+
+====================================================
+FEATURE FLAGS
+====================================================
+
+Spot
+
+Margin
+
+Futures
+
+Earn
+
+Launchpad
+
+P2P
+
+Copy Trading
+
+AI Trading
+
+OTC
+
+Institutional
+
+Merchant
+
+Gift Cards Placeholder
+
+====================================================
+INFRASTRUCTURE
+====================================================
+
+Servers
+
+Redis
+
+PostgreSQL
+
+Workers
+
+Queue
+
+WebSocket
+
+Matching Engine
+
+Health
+
+Restart
+
+Logs
+
+Backups
+
+Restore
+
+====================================================
+AUDIT LOGS
+====================================================
+
+Log Every Action
+
+Who
+
+What
+
+When
+
+Where
+
+Old Value
+
+New Value
+
+IP
+
+Browser
+
+Device
+
+Reason
+
+====================================================
+VERSION CONTROL
+====================================================
+
+Settings History
+
+Rollback
+
+Configuration Versions
+
+Deployment History
+
+====================================================
+ADMIN UI
+====================================================
+
+Resizable Layout
+
+Command Palette
+
+Global Search
+
+Advanced Tables
+
+Charts
+
+Dark Theme
+
+Light Theme
+
+Responsive
+
+Desktop
+
+Tablet
+
+====================================================
+PERMISSIONS
+====================================================
+
+Everything Role Based.
+
+No module accessible without permission.
+
+Every action audited.
+
+====================================================
+DATABASE
+====================================================
+
+Create
+
+admin_roles
+
+admin_permissions
+
+admin_sessions
+
+admin_audit_logs
+
+system_settings
+
+feature_flags
+
+exchange_config
+
+admin_notifications
+
+admin_reports
+
+admin_activity
+
+Everything
+
+UUID
+
+Indexes
+
+Foreign Keys
+
+Soft Delete
+
+====================================================
+API
+====================================================
+
+/api/v1/admin/dashboard
+
+/api/v1/admin/users
+
+/api/v1/admin/roles
+
+/api/v1/admin/system
+
+/api/v1/admin/settings
+
+/api/v1/admin/finance
+
+/api/v1/admin/security
+
+/api/v1/admin/reports
+
+/api/v1/admin/analytics
+
+/api/v1/admin/monitor
+
+/api/v1/admin/feature-flags
+
+====================================================
+TESTING
+====================================================
+
+Unit Tests
+
+Integration Tests
+
+Permission Tests
+
+Security Tests
+
+Performance Tests
+
+====================================================
+DELIVERABLES
+====================================================
+
+Generate
+
+Enterprise Super Admin Panel
+
+500+ Configurable Features
+
+Role Based Access Control
+
+Professional UI
+
+Responsive Layout
+
+Audit Logs
+
+Monitoring
+
+Analytics
+
+Finance Center
+
+Treasury Center
+
+Exchange Operations Center
+
+Complete Documentation
+
+====================================================
+IMPORTANT
+====================================================
+
+Generate enterprise production-quality code only.
+
+No demo code.
+
+No mock business logic.
+
+Everything must be configurable from the Super Admin Panel.
+
+Every setting must update dynamically without requiring code changes whenever possible.
+
+Maintain complete audit logs, rollback support, version history, monitoring, analytics, and enterprise security.
+
+Build an original Zebvix Exchange Operations Center suitable for managing a global cryptocurrency exchange with millions of users.

@@ -6,6 +6,7 @@ import { wsGateway } from "./ws/ws-gateway";
 import { registerAdapters } from "./blockchain/registry";
 import { registerWorkers } from "./queue/workers";
 import { startScheduler, stopScheduler } from "./scheduler/scheduler";
+import { startPriceSimulator, stopPriceSimulator } from "./engine/price-simulator";
 
 const rawPort = process.env["PORT"];
 if (!rawPort) throw new Error("PORT environment variable is required but was not provided.");
@@ -20,6 +21,7 @@ wsGateway.attach(server);
 // Graceful shutdown
 function shutdown() {
   logger.info("Shutting down…");
+  stopPriceSimulator();
   stopEngine();
   stopScheduler();
   wsGateway.stop();
@@ -43,6 +45,7 @@ startScheduler();
 // Start engine then listen
 initEngine()
   .then(() => {
+    startPriceSimulator(3000);
     server.listen(port, () => {
       logger.info({ port }, "Server listening");
     });

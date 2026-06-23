@@ -130,6 +130,19 @@ class MarketEngine {
     return state ? this.buildTicker(state) : null;
   }
 
+  simulateTick(symbol: string, priceDelta: number): MarketTicker | null {
+    const state = this.tickers.get(symbol);
+    if (!state || state.lastPrice === 0) return null;
+    const newPrice = Math.max(state.lastPrice * (1 + priceDelta), 0.000001);
+    if (state.openPrice === 0) state.openPrice = newPrice;
+    if (newPrice > state.highPrice) state.highPrice = newPrice;
+    if (newPrice < state.lowPrice || state.lowPrice === Infinity) state.lowPrice = newPrice;
+    state.lastPrice = newPrice;
+    state.closePrice = newPrice;
+    state.sequenceId = globalSequence.next();
+    return this.buildTicker(state);
+  }
+
   getAllTickers(): MarketTicker[] {
     return Array.from(this.tickers.values()).map(s => this.buildTicker(s));
   }
