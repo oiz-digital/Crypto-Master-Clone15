@@ -1,6 +1,7 @@
 import { ReactNode, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/hooks/useAuth";
+import { CommandPalette } from "@/components/admin/CommandPalette";
 import {
   LayoutDashboard, Users, ShoppingCart, Activity, Database,
   BarChart3, Settings, ShieldAlert, LogOut, Menu, ChevronRight,
@@ -242,13 +243,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
       </div>
 
       <div className="px-3 py-2 border-b border-border/50 shrink-0">
-        <div className="relative">
-          <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3 w-3 text-muted-foreground" />
-          <input
-            placeholder="Search admin..."
-            className="w-full bg-muted/50 text-xs pl-7 pr-3 py-1.5 rounded-md border border-border/50 focus:outline-none focus:border-primary/50 placeholder:text-muted-foreground/60"
-          />
-        </div>
+        <CommandPalette />
       </div>
 
       <nav className="flex-1 overflow-y-auto p-2 space-y-1">

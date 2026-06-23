@@ -16,6 +16,8 @@ import { hashPassword, terminateAllSessions } from "../lib/auth";
 import { invalidateSmtpCache } from "../lib/email";
 import { invalidatePolicyCache } from "../lib/password-policy";
 import { settingsCache } from "../lib/settings-cache";
+import { wsGateway } from "../ws/ws-gateway";
+import { matchingEngine } from "../engine/matching-engine";
 
 const router = Router();
 router.use(requireAdmin as any);
@@ -38,23 +40,67 @@ async function logAudit(params: {
 
 // ─── Dashboard ────────────────────────────────────────────────────────────────
 router.get("/dashboard", async (_req: AuthRequest, res: Response): Promise<void> => {
-  const [{ totalUsers }] = await db.select({ totalUsers: sql<number>`count(*)::int` }).from(usersTable);
-  const [{ activeUsers }] = await db.select({ activeUsers: sql<number>`count(*)::int` }).from(usersTable).where(eq(usersTable.status, "active"));
-  const [{ newUsersToday }] = await db.select({ newUsersToday: sql<number>`count(*)::int` })
-    .from(usersTable).where(sql`created_at >= now() - interval '1 day'`);
-  const [{ openOrders }] = await db.select({ openOrders: sql<number>`count(*)::int` }).from(ordersTable).where(eq(ordersTable.status, "open"));
-  const [{ totalTrades }] = await db.select({ totalTrades: sql<number>`count(*)::int` }).from(tradesTable);
-  const [{ totalPairs }] = await db.select({ totalPairs: sql<number>`count(*)::int` }).from(tradingPairsTable);
-  const tickers = await db.select().from(tickersTable);
+  const [
+    [{ totalUsers }],
+    [{ activeUsers }],
+    [{ newUsersToday }],
+    [{ openOrders }],
+    [{ totalTrades }],
+    [{ totalPairs }],
+    tickers,
+    recentActivity,
+    [{ activeSessions }],
+    [{ pendingKyc }],
+    recentUsers,
+    recentTrades,
+    [{ cancelledOrders }],
+    [{ filledOrders }],
+  ] = await Promise.all([
+    db.select({ totalUsers: sql<number>`count(*)::int` }).from(usersTable),
+    db.select({ activeUsers: sql<number>`count(*)::int` }).from(usersTable).where(eq(usersTable.status, "active")),
+    db.select({ newUsersToday: sql<number>`count(*)::int` }).from(usersTable).where(sql`created_at >= now() - interval '1 day'`),
+    db.select({ openOrders: sql<number>`count(*)::int` }).from(ordersTable).where(eq(ordersTable.status, "open")),
+    db.select({ totalTrades: sql<number>`count(*)::int` }).from(tradesTable),
+    db.select({ totalPairs: sql<number>`count(*)::int` }).from(tradingPairsTable),
+    db.select().from(tickersTable),
+    db.select().from(auditLogsTable).orderBy(desc(auditLogsTable.createdAt)).limit(10),
+    db.select({ activeSessions: sql<number>`count(*)::int` }).from(sessionsTable).where(eq(sessionsTable.isActive, true)),
+    db.select({ pendingKyc: sql<number>`count(*)::int` }).from(usersTable).where(eq(usersTable.kycStatus, "pending")),
+    db.select({
+      id: usersTable.id, email: usersTable.email, firstName: usersTable.firstName,
+      lastName: usersTable.lastName, role: usersTable.role, status: usersTable.status,
+      kycStatus: usersTable.kycStatus, createdAt: usersTable.createdAt,
+    }).from(usersTable).orderBy(desc(usersTable.createdAt)).limit(8),
+    db.select({
+      id: tradesTable.id, symbol: tradesTable.symbol, price: tradesTable.price,
+      amount: tradesTable.quantity, side: tradesTable.takerSide, executedAt: tradesTable.executedAt,
+    }).from(tradesTable).orderBy(desc(tradesTable.executedAt)).limit(8),
+    db.select({ cancelledOrders: sql<number>`count(*)::int` }).from(ordersTable).where(eq(ordersTable.status, "cancelled")),
+    db.select({ filledOrders: sql<number>`count(*)::int` }).from(ordersTable).where(eq(ordersTable.status, "filled")),
+  ]);
+
   const totalVolume24h = tickers.reduce((s, t) => s + parseFloat(t.quoteVolume ?? "0"), 0).toFixed(2);
   const totalRevenue24h = (parseFloat(totalVolume24h) * 0.001).toFixed(2);
-  const recentActivity = await db.select().from(auditLogsTable).orderBy(desc(auditLogsTable.createdAt)).limit(10);
-  const [{ activeSessions }] = await db.select({ activeSessions: sql<number>`count(*)::int` }).from(sessionsTable).where(eq(sessionsTable.isActive, true));
-  const [{ pendingKyc }] = await db.select({ pendingKyc: sql<number>`count(*)::int` }).from(usersTable).where(eq(usersTable.kycStatus, "pending"));
+
+  // Live engine & WS stats
+  const { wsConnections } = wsGateway.getStats();
+  const engineStats = matchingEngine.getStats?.() ?? {};
 
   res.json({
     totalUsers, activeUsers, newUsersToday, totalVolume24h, totalRevenue24h,
     openOrders, totalTrades, totalPairs, activeSessions, pendingKyc,
+    cancelledOrders, filledOrders,
+    wsConnections,
+    ordersPerSec: (engineStats as any).ordersPerSecond ?? 0,
+    tradesPerSec: (engineStats as any).tradesPerSecond ?? 0,
+    recentUsers: recentUsers.map(u => ({
+      id: u.id, email: u.email, firstName: u.firstName, lastName: u.lastName,
+      role: u.role, status: u.status, kycLevel: u.kycStatus, createdAt: u.createdAt,
+    })),
+    recentTrades: recentTrades.map(t => ({
+      id: t.id, symbol: t.symbol, price: t.price, amount: t.amount,
+      side: (t.side ?? "buy").toUpperCase(), executedAt: t.executedAt,
+    })),
     recentActivity: recentActivity.map(a => ({
       id: a.id, userId: a.userId, action: a.action, entity: a.entity,
       entityId: a.entityId, meta: a.meta ? JSON.parse(a.meta) : null,

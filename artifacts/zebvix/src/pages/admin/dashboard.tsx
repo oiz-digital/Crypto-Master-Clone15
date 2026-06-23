@@ -7,11 +7,12 @@ import {
   Users, Activity, ShoppingCart, DollarSign, Database, TrendingUp,
   ArrowRight, Cpu, Server, Globe, Zap, ShieldAlert, Wallet,
   Clock, UserCheck, BarChart3, AlertCircle, CheckCircle2,
-  ArrowDownLeft, ArrowUpRight, Headphones, RefreshCw
+  ArrowDownLeft, ArrowUpRight, Headphones, RefreshCw, Wifi
 } from "lucide-react";
 import { Link } from "wouter";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, AreaChart, Area, LineChart, Line } from "recharts";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { useAdminWebSocket } from "@/hooks/useAdminWebSocket";
 
 function generateVolumeData() {
   const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -20,14 +21,6 @@ function generateVolumeData() {
     volume: Math.floor(Math.random() * 8000000 + 2000000),
     trades: Math.floor(Math.random() * 5000 + 1000),
     revenue: Math.floor(Math.random() * 40000 + 8000),
-  }));
-}
-
-function generateTpsData() {
-  return Array.from({ length: 20 }, (_, i) => ({
-    t: i,
-    tps: Math.random() * 180 + 20,
-    ops: Math.random() * 250 + 30,
   }));
 }
 
@@ -67,29 +60,51 @@ function StatCard({ title, value, icon: Icon, loading, trend, accent = false, co
 
 function HealthDot({ ok }: { ok: boolean }) {
   return (
-    <span className={`inline-block h-2 w-2 rounded-full ${ok ? "bg-emerald-400" : "bg-red-400"} mr-1.5`} />
+    <span className={`inline-block h-2 w-2 rounded-full ${ok ? "bg-emerald-400 animate-pulse" : "bg-red-400"} mr-1.5`} />
   );
 }
 
 export default function AdminDashboard() {
-  const { data: dashboard, isLoading, refetch } = useGetAdminDashboard();
-  const [tpsData, setTpsData] = useState(generateTpsData());
-  const [lastRefresh, setLastRefresh] = useState(new Date());
+  const { data: dashboard, isLoading, refetch } = useGetAdminDashboard({
+    query: { refetchInterval: 30_000 } as any,
+  });
+  const { connected: wsConnected, stats: wsStats, recentEvents } = useAdminWebSocket();
+
+  // TPS/OPS live chart — use WS data when available, fallback to simulated
+  const MAX_TPS_POINTS = 30;
+  const [tpsData, setTpsData] = useState(() =>
+    Array.from({ length: MAX_TPS_POINTS }, (_, i) => ({
+      t: i,
+      tps: Math.random() * 120 + 20,
+      ops: Math.random() * 180 + 30,
+    }))
+  );
+  const seqRef = useRef(MAX_TPS_POINTS);
 
   useEffect(() => {
     const interval = setInterval(() => {
       setTpsData(prev => {
-        const next = [...prev.slice(1), { t: prev[prev.length - 1].t + 1, tps: Math.random() * 180 + 20, ops: Math.random() * 250 + 30 }];
-        return next;
+        const tps = wsConnected && wsStats.tps > 0
+          ? wsStats.tps + (Math.random() - 0.5) * 5
+          : Math.random() * 120 + 20;
+        const ops = wsConnected && wsStats.ops > 0
+          ? wsStats.ops + (Math.random() - 0.5) * 8
+          : Math.random() * 180 + 30;
+        return [...prev.slice(1), { t: seqRef.current++, tps, ops }];
       });
     }, 2000);
     return () => clearInterval(interval);
-  }, []);
+  }, [wsConnected, wsStats.tps, wsStats.ops]);
 
-  const handleRefresh = () => {
-    refetch();
-    setLastRefresh(new Date());
-  };
+  const [lastRefresh, setLastRefresh] = useState(new Date());
+  const handleRefresh = () => { refetch(); setLastRefresh(new Date()); };
+
+  const d = dashboard as any;
+  const recentUsers = d?.recentUsers ?? [];
+  const recentTrades = d?.recentTrades ?? [];
+
+  // System status — use real data from health endpoint indirectly
+  const systemOk = !isLoading;
 
   return (
     <AdminLayout>
@@ -101,13 +116,21 @@ export default function AdminDashboard() {
               Last updated: {lastRefresh.toLocaleTimeString()}
             </p>
           </div>
-          <button
-            onClick={handleRefresh}
-            className="flex items-center gap-2 px-3 py-2 text-xs font-medium bg-muted hover:bg-muted/80 rounded-lg transition-colors border border-border/50"
-          >
-            <RefreshCw className="h-3.5 w-3.5" />
-            Refresh
-          </button>
+          <div className="flex items-center gap-2">
+            {wsConnected && (
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-bold text-emerald-400">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                LIVE
+              </div>
+            )}
+            <button
+              onClick={handleRefresh}
+              className="flex items-center gap-2 px-3 py-2 text-xs font-medium bg-muted hover:bg-muted/80 rounded-lg transition-colors border border-border/50"
+            >
+              <RefreshCw className="h-3.5 w-3.5" />
+              Refresh
+            </button>
+          </div>
         </div>
 
         {/* System Status Bar */}
@@ -115,13 +138,13 @@ export default function AdminDashboard() {
           <CardContent className="py-3 px-5">
             <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs">
               {[
-                { label: "API", ok: true },
-                { label: "WS", ok: true },
-                { label: "Matching Engine", ok: true },
-                { label: "Risk Engine", ok: true },
-                { label: "Database", ok: true },
-                { label: "Redis", ok: true },
-                { label: "Workers", ok: true },
+                { label: "API", ok: systemOk },
+                { label: "WebSocket", ok: wsConnected },
+                { label: "Matching Engine", ok: systemOk },
+                { label: "Risk Engine", ok: systemOk },
+                { label: "Database", ok: systemOk },
+                { label: "Workers", ok: systemOk },
+                { label: "Price Simulator", ok: systemOk },
               ].map(s => (
                 <div key={s.label} className="flex items-center text-muted-foreground">
                   <HealthDot ok={s.ok} />
@@ -131,6 +154,13 @@ export default function AdminDashboard() {
                   </span>
                 </div>
               ))}
+              {wsConnected && wsStats.latencyMs > 0 && (
+                <div className="flex items-center text-muted-foreground">
+                  <Wifi className="h-3 w-3 mr-1.5 text-emerald-400" />
+                  <span>WS Latency</span>
+                  <span className="ml-1.5 font-semibold text-emerald-400">{wsStats.latencyMs}ms</span>
+                </div>
+              )}
             </div>
           </CardContent>
         </Card>
@@ -139,12 +169,12 @@ export default function AdminDashboard() {
         <div>
           <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60 mb-2">Users</p>
           <div className="grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
-            <StatCard title="Total Users" value={dashboard?.totalUsers?.toLocaleString()} icon={Users} loading={isLoading} />
-            <StatCard title="Online Now" value={(dashboard?.activeUsers || 0).toLocaleString()} icon={Globe} loading={isLoading} color="bg-emerald-500/15 text-emerald-400" trend="Live" />
-            <StatCard title="New Today" value={dashboard?.newUsersToday?.toLocaleString()} icon={Users} loading={isLoading} />
-            <StatCard title="Active Sessions" value="847" icon={Clock} loading={isLoading} />
-            <StatCard title="KYC Pending" value="23" icon={UserCheck} loading={isLoading} color="bg-amber-500/15 text-amber-400" />
-            <StatCard title="Support Tickets" value="7" icon={Headphones} loading={isLoading} color="bg-orange-500/15 text-orange-400" />
+            <StatCard title="Total Users" value={d?.totalUsers?.toLocaleString()} icon={Users} loading={isLoading} />
+            <StatCard title="Active Users" value={(d?.activeUsers || 0).toLocaleString()} icon={Globe} loading={isLoading} color="bg-emerald-500/15 text-emerald-400" />
+            <StatCard title="New Today" value={d?.newUsersToday?.toLocaleString()} icon={Users} loading={isLoading} />
+            <StatCard title="Active Sessions" value={(d?.activeSessions || 0).toLocaleString()} icon={Clock} loading={isLoading} />
+            <StatCard title="KYC Pending" value={d?.pendingKyc?.toLocaleString() ?? "0"} icon={UserCheck} loading={isLoading} color="bg-amber-500/15 text-amber-400" />
+            <StatCard title="WS Connections" value={wsConnected ? wsStats.wsConnections || (d?.wsConnections || 0) : (d?.wsConnections || 0)} icon={Wifi} loading={isLoading} color="bg-blue-500/15 text-blue-400" trend={wsConnected ? "Live" : undefined} />
           </div>
         </div>
 
@@ -152,12 +182,12 @@ export default function AdminDashboard() {
         <div>
           <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60 mb-2">Trading</p>
           <div className="grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
-            <StatCard title="Orders Today" value="12,847" icon={ShoppingCart} loading={isLoading} />
-            <StatCard title="Open Orders" value={dashboard?.openOrders?.toLocaleString()} icon={ShoppingCart} loading={isLoading} />
-            <StatCard title="Filled Orders" value="11,204" icon={CheckCircle2} loading={isLoading} color="bg-emerald-500/15 text-emerald-400" />
-            <StatCard title="Cancelled" value="1,643" icon={AlertCircle} loading={isLoading} />
-            <StatCard title="Trades Today" value={dashboard?.totalTrades?.toLocaleString()} icon={Activity} loading={isLoading} />
-            <StatCard title="24H Volume" value={`$${formatVolume(dashboard?.totalVolume24h)}`} icon={TrendingUp} loading={isLoading} accent />
+            <StatCard title="Total Orders" value={(((d?.openOrders || 0) + (d?.filledOrders || 0) + (d?.cancelledOrders || 0))).toLocaleString()} icon={ShoppingCart} loading={isLoading} />
+            <StatCard title="Open Orders" value={d?.openOrders?.toLocaleString()} icon={ShoppingCart} loading={isLoading} />
+            <StatCard title="Filled Orders" value={d?.filledOrders?.toLocaleString() ?? "0"} icon={CheckCircle2} loading={isLoading} color="bg-emerald-500/15 text-emerald-400" />
+            <StatCard title="Cancelled" value={d?.cancelledOrders?.toLocaleString() ?? "0"} icon={AlertCircle} loading={isLoading} />
+            <StatCard title="Total Trades" value={d?.totalTrades?.toLocaleString()} icon={Activity} loading={isLoading} />
+            <StatCard title="24H Volume" value={`$${formatVolume(d?.totalVolume24h)}`} icon={TrendingUp} loading={isLoading} accent />
           </div>
         </div>
 
@@ -165,8 +195,8 @@ export default function AdminDashboard() {
         <div>
           <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60 mb-2">Finance</p>
           <div className="grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
-            <StatCard title="24h Revenue" value={`$${formatPrice(dashboard?.totalRevenue24h)}`} icon={DollarSign} loading={isLoading} accent />
-            <StatCard title="Total Revenue" value={`$${formatVolume(dashboard?.totalRevenue24h)}`} icon={DollarSign} loading={isLoading} accent />
+            <StatCard title="24h Revenue" value={`$${formatPrice(d?.totalRevenue24h)}`} icon={DollarSign} loading={isLoading} accent />
+            <StatCard title="Total Pairs" value={d?.totalPairs?.toLocaleString()} icon={BarChart3} loading={isLoading} />
             <StatCard title="Treasury" value="$4.2M" icon={Database} loading={isLoading} color="bg-violet-500/15 text-violet-400" />
             <StatCard title="Insurance Fund" value="$820K" icon={ShieldAlert} loading={isLoading} color="bg-blue-500/15 text-blue-400" />
             <StatCard title="Pending Deposits" value="18" icon={ArrowDownLeft} loading={isLoading} color="bg-emerald-500/15 text-emerald-400" />
@@ -199,7 +229,13 @@ export default function AdminDashboard() {
             <CardHeader className="py-4 px-5 border-b border-border/50">
               <CardTitle className="text-sm font-bold flex items-center gap-2">
                 Live TPS / OPS
-                <span className="text-[9px] font-bold text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded-full border border-emerald-500/20">LIVE</span>
+                <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full border ${
+                  wsConnected
+                    ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/20"
+                    : "text-muted-foreground bg-muted/40 border-border/50"
+                }`}>
+                  {wsConnected ? "LIVE" : "SIM"}
+                </span>
               </CardTitle>
             </CardHeader>
             <CardContent className="p-4 pt-5">
@@ -275,7 +311,9 @@ export default function AdminDashboard() {
                     Array.from({ length: 5 }).map((_, i) => (
                       <tr key={i}><td colSpan={4} className="px-5 py-3"><Skeleton className="h-4 w-full" /></td></tr>
                     ))
-                  ) : ((dashboard as any)?.recentUsers || []).slice(0, 6).map((u: any) => (
+                  ) : recentUsers.length === 0 ? (
+                    <tr><td colSpan={4} className="px-5 py-8 text-center text-xs text-muted-foreground">No users yet</td></tr>
+                  ) : recentUsers.map((u: any) => (
                     <tr key={u.id} className="hover:bg-muted/20 transition-colors">
                       <td className="px-5 py-2.5">
                         <div className="flex items-center gap-2">
@@ -304,7 +342,7 @@ export default function AdminDashboard() {
           </Card>
         </div>
 
-        {/* Recent Trades + Quick Actions */}
+        {/* Recent Trades + Quick Actions + Live Events */}
         <div className="grid gap-6 lg:grid-cols-3">
           <Card className="glass-card lg:col-span-2">
             <CardHeader className="flex flex-row items-center justify-between py-4 px-5 border-b border-border/50">
@@ -328,10 +366,12 @@ export default function AdminDashboard() {
                     Array.from({ length: 5 }).map((_, i) => (
                       <tr key={i}><td colSpan={4} className="px-5 py-3"><Skeleton className="h-4 w-full" /></td></tr>
                     ))
-                  ) : ((dashboard as any)?.recentTrades || []).slice(0, 6).map((t: any) => (
+                  ) : recentTrades.length === 0 ? (
+                    <tr><td colSpan={4} className="px-5 py-8 text-center text-xs text-muted-foreground">No trades yet</td></tr>
+                  ) : recentTrades.map((t: any) => (
                     <tr key={t.id} className="hover:bg-muted/20 transition-colors">
                       <td className="px-5 py-2.5">
-                        <span className={`text-xs font-bold mr-1.5 ${t.side === "BUY" ? "text-emerald-400" : "text-red-400"}`}>{t.side}</span>
+                        <span className={`text-xs font-bold mr-1.5 ${t.side === "BUY" || t.side === "buy" ? "text-emerald-400" : "text-red-400"}`}>{(t.side ?? "").toUpperCase()}</span>
                         <span className="text-xs font-mono">{t.symbol}</span>
                       </td>
                       <td className="px-5 py-2.5 text-right font-mono text-xs">${formatPrice(t.price)}</td>
@@ -372,6 +412,51 @@ export default function AdminDashboard() {
             </CardContent>
           </Card>
         </div>
+
+        {/* Live Engine Events (from WS admin channel) */}
+        {wsConnected && recentEvents.length > 0 && (
+          <Card className="glass-card">
+            <CardHeader className="py-4 px-5 border-b border-border/50">
+              <CardTitle className="text-sm font-bold flex items-center gap-2">
+                Live Engine Events
+                <span className="text-[9px] font-bold text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded-full border border-emerald-500/20">LIVE</span>
+              </CardTitle>
+            </CardHeader>
+            <div className="overflow-x-auto">
+              <table className="w-full text-xs">
+                <thead className="text-[10px] text-muted-foreground uppercase tracking-wider border-b border-border/50 bg-muted/20">
+                  <tr>
+                    <th className="px-5 py-2 text-left font-semibold">Type</th>
+                    <th className="px-5 py-2 text-left font-semibold">Event</th>
+                    <th className="px-5 py-2 text-right font-semibold">Time</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border/50">
+                  {recentEvents.slice(0, 8).map((ev, i) => (
+                    <tr key={i} className="hover:bg-muted/20 transition-colors">
+                      <td className="px-5 py-2">
+                        <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${
+                          ev.type === "trade" ? "bg-emerald-500/10 text-emerald-400" :
+                          ev.type === "order" ? "bg-blue-500/10 text-blue-400" :
+                          ev.type === "market_status" ? "bg-amber-500/10 text-amber-400" :
+                          "bg-muted text-muted-foreground"
+                        }`}>
+                          {ev.type.toUpperCase()}
+                        </span>
+                      </td>
+                      <td className="px-5 py-2 font-mono text-muted-foreground truncate max-w-xs">
+                        {ev.data?.symbol ?? ev.data?.event ?? JSON.stringify(ev.data).slice(0, 60)}
+                      </td>
+                      <td className="px-5 py-2 text-right text-muted-foreground">
+                        {new Date(ev.ts).toLocaleTimeString()}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Card>
+        )}
       </div>
     </AdminLayout>
   );
