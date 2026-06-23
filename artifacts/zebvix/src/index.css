@@ -47,17 +47,26 @@
   --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
   --color-sidebar-ring: hsl(var(--sidebar-ring));
 
-  --font-sans: 'Inter', sans-serif;
-  --font-serif: Georgia, serif;
-  --font-mono: Menlo, monospace;
+  /* Zebvix Trading Semantic Colors */
+  --color-zbx-buy: hsl(var(--zbx-buy));
+  --color-zbx-sell: hsl(var(--zbx-sell));
+  --color-zbx-success: hsl(var(--zbx-success));
+  --color-zbx-warning: hsl(var(--zbx-warning));
+  --color-zbx-danger: hsl(var(--zbx-danger));
+  --color-zbx-info: hsl(var(--zbx-info));
+
+  --font-sans: var(--zbx-font, 'Inter'), system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', Menlo, monospace;
   --radius: .5rem;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
 }
 
+/* ─── Light Theme ──────────────────────────────────────────────────────── */
 :root {
   color-scheme: light;
   --background: 222 47% 98%;
@@ -92,8 +101,37 @@
   --sidebar-accent: 214 32% 91%;
   --sidebar-accent-foreground: 222 47% 11%;
   --sidebar-ring: 221 83% 53%;
+
+  /* Zebvix Trading Colors */
+  --zbx-buy: 160 84% 39%;
+  --zbx-sell: 0 84% 60%;
+  --zbx-success: 160 84% 39%;
+  --zbx-warning: 38 92% 50%;
+  --zbx-danger: 0 84% 60%;
+  --zbx-info: 200 95% 45%;
+
+  /* Zebvix Surface Levels */
+  --zbx-surface-0: 222 47% 98%;
+  --zbx-surface-1: 0 0% 100%;
+  --zbx-surface-2: 220 25% 96%;
+  --zbx-surface-3: 220 20% 92%;
+
+  /* Zebvix Design Tokens */
+  --zbx-radius: 8px;
+  --zbx-blur: 12px;
+  --zbx-glass-opacity: 60;
+  --zbx-animation-speed: 200ms;
+  --zbx-font: 'Inter';
+
+  /* Gradients */
+  --zbx-gradient-primary: linear-gradient(135deg, hsl(221 83% 53%), hsl(262 80% 60%));
+  --zbx-gradient-buy: linear-gradient(135deg, hsl(160 84% 39%), hsl(175 80% 45%));
+  --zbx-gradient-sell: linear-gradient(135deg, hsl(0 84% 60%), hsl(25 95% 53%));
+  --zbx-gradient-gold: linear-gradient(135deg, hsl(42 95% 58%), hsl(30 90% 50%));
+  --zbx-gradient-card: linear-gradient(145deg, rgba(255,255,255,0.8), rgba(255,255,255,0.4));
 }
 
+/* ─── Dark Theme ───────────────────────────────────────────────────────── */
 .dark {
   color-scheme: dark;
   --background: 224 71% 4%;
@@ -128,26 +166,327 @@
   --sidebar-accent: 222 47% 11%;
   --sidebar-accent-foreground: 213 31% 91%;
   --sidebar-ring: 221 83% 53%;
+
+  /* Zebvix Trading Colors */
+  --zbx-buy: 142 71% 45%;
+  --zbx-sell: 348 83% 47%;
+  --zbx-success: 142 71% 45%;
+  --zbx-warning: 42 95% 58%;
+  --zbx-danger: 348 83% 47%;
+  --zbx-info: 200 95% 50%;
+
+  /* Zebvix Surface Levels */
+  --zbx-surface-0: 224 71% 4%;
+  --zbx-surface-1: 224 71% 6%;
+  --zbx-surface-2: 222 47% 11%;
+  --zbx-surface-3: 220 40% 16%;
+
+  /* Zebvix Design Tokens */
+  --zbx-radius: 8px;
+  --zbx-blur: 8px;
+  --zbx-glass-opacity: 80;
+  --zbx-animation-speed: 200ms;
+  --zbx-font: 'Inter';
+
+  /* Gradients */
+  --zbx-gradient-primary: linear-gradient(135deg, hsl(221 83% 53%), hsl(262 80% 60%));
+  --zbx-gradient-buy: linear-gradient(135deg, hsl(142 71% 45%), hsl(175 80% 45%));
+  --zbx-gradient-sell: linear-gradient(135deg, hsl(348 83% 47%), hsl(25 95% 53%));
+  --zbx-gradient-gold: linear-gradient(135deg, hsl(42 95% 58%), hsl(30 90% 50%));
+  --zbx-gradient-card: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
 }
 
+/* ─── Base Layer ───────────────────────────────────────────────────────── */
 @layer base {
   * {
     @apply border-border;
   }
   body {
     @apply font-sans antialiased bg-background text-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    transition: background-color var(--zbx-animation-speed, 200ms) ease,
+                color var(--zbx-animation-speed, 200ms) ease;
+  }
+
+  /* Number font for financial data */
+  .font-mono, .font-financial {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+  }
+
+  /* Selection */
+  ::selection {
+    background: hsl(var(--primary) / 0.2);
+    color: hsl(var(--foreground));
   }
 }
 
+/* ─── Zebvix Component Utilities ───────────────────────────────────────── */
+@layer utilities {
+
+  /* ── Glass Cards ── */
+  .glass-card {
+    background: hsl(var(--card) / calc(var(--zbx-glass-opacity, 80) * 1%));
+    backdrop-filter: blur(var(--zbx-blur, 8px));
+    -webkit-backdrop-filter: blur(var(--zbx-blur, 8px));
+    border: 1px solid hsl(var(--border) / 0.5);
+    border-radius: var(--zbx-radius, 8px);
+  }
+
+  .glass-card-strong {
+    background: hsl(var(--card) / 0.95);
+    backdrop-filter: blur(calc(var(--zbx-blur, 8px) * 2));
+    -webkit-backdrop-filter: blur(calc(var(--zbx-blur, 8px) * 2));
+    border: 1px solid hsl(var(--border) / 0.6);
+    border-radius: var(--zbx-radius, 8px);
+  }
+
+  .glass-panel {
+    background: hsl(var(--background) / 0.6);
+    backdrop-filter: blur(var(--zbx-blur, 8px));
+    -webkit-backdrop-filter: blur(var(--zbx-blur, 8px));
+    border: 1px solid hsl(var(--border) / 0.3);
+  }
+
+  /* ── Trading Colors ── */
+  .text-buy { color: hsl(var(--zbx-buy)); }
+  .text-sell { color: hsl(var(--zbx-sell)); }
+  .text-pnl-positive { color: hsl(var(--zbx-buy)); }
+  .text-pnl-negative { color: hsl(var(--zbx-sell)); }
+
+  .bg-buy { background-color: hsl(var(--zbx-buy)); }
+  .bg-sell { background-color: hsl(var(--zbx-sell)); }
+  .bg-buy-subtle { background-color: hsl(var(--zbx-buy) / 0.1); }
+  .bg-sell-subtle { background-color: hsl(var(--zbx-sell) / 0.1); }
+  .border-buy { border-color: hsl(var(--zbx-buy) / 0.3); }
+  .border-sell { border-color: hsl(var(--zbx-sell) / 0.3); }
+
+  /* ── Surface Levels ── */
+  .bg-surface-0 { background-color: hsl(var(--zbx-surface-0)); }
+  .bg-surface-1 { background-color: hsl(var(--zbx-surface-1)); }
+  .bg-surface-2 { background-color: hsl(var(--zbx-surface-2)); }
+  .bg-surface-3 { background-color: hsl(var(--zbx-surface-3)); }
+
+  /* ── Gradients ── */
+  .gradient-primary { background: var(--zbx-gradient-primary); }
+  .gradient-buy { background: var(--zbx-gradient-buy); }
+  .gradient-sell { background: var(--zbx-gradient-sell); }
+  .gradient-gold { background: var(--zbx-gradient-gold); }
+
+  /* ── Elevation ── */
+  .elevation-1 { box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.08); }
+  .elevation-2 { box-shadow: 0 4px 6px rgba(0,0,0,0.15), 0 2px 4px rgba(0,0,0,0.1); }
+  .elevation-3 { box-shadow: 0 10px 25px rgba(0,0,0,0.2), 0 4px 10px rgba(0,0,0,0.12); }
+  .elevation-4 { box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 8px 20px rgba(0,0,0,0.15); }
+
+  /* ── Number/Financial Typography ── */
+  .font-financial {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+    font-feature-settings: "tnum";
+  }
+
+  /* ── Premium Badge ── */
+  .badge-premium {
+    background: var(--zbx-gradient-gold);
+    color: hsl(30 40% 10%);
+    font-weight: 800;
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  /* ── Glow Effects ── */
+  .glow-primary {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.3), 0 0 40px hsl(var(--primary) / 0.1);
+  }
+  .glow-buy {
+    box-shadow: 0 0 20px hsl(var(--zbx-buy) / 0.3), 0 0 40px hsl(var(--zbx-buy) / 0.1);
+  }
+  .glow-sell {
+    box-shadow: 0 0 20px hsl(var(--zbx-sell) / 0.3), 0 0 40px hsl(var(--zbx-sell) / 0.1);
+  }
+
+  /* ── Animated Price Tick ── */
+  .price-up {
+    color: hsl(var(--zbx-buy));
+    animation: priceUp var(--zbx-animation-speed, 200ms) ease-out;
+  }
+  .price-down {
+    color: hsl(var(--zbx-sell));
+    animation: priceDown var(--zbx-animation-speed, 200ms) ease-out;
+  }
+
+  /* ── Live Dot ── */
+  .live-dot::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: hsl(var(--zbx-buy));
+    margin-right: 6px;
+    animation: livePulse 2s ease-in-out infinite;
+  }
+
+  /* ── Shimmer Loading ── */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--muted)) 25%,
+      hsl(var(--muted-foreground) / 0.1) 50%,
+      hsl(var(--muted)) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  /* ── Focus Ring ── */
+  .focus-ring {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    transition: outline-color var(--zbx-animation-speed, 200ms) ease;
+  }
+  .focus-ring:focus-visible {
+    outline-color: hsl(var(--ring));
+  }
+
+  /* ── Interactive Hover ── */
+  .interactive {
+    transition: all var(--zbx-animation-speed, 200ms) cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+  }
+  .interactive:hover {
+    transform: translateY(-1px);
+  }
+  .interactive:active {
+    transform: translateY(0);
+  }
+
+  /* ── Reduced Motion ── */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ─── Keyframes ─────────────────────────────────────────────────────────── */
 @keyframes marquee {
   0% { transform: translateX(0%); }
   100% { transform: translateX(-50%); }
 }
 
-.animate-marquee {
-  animation: marquee 30s linear infinite;
+@keyframes priceUp {
+  0% { background-color: hsl(var(--zbx-buy) / 0.25); }
+  100% { background-color: transparent; }
 }
 
-.glass-card {
-  @apply bg-card/80 backdrop-blur-sm border border-border/50;
+@keyframes priceDown {
+  0% { background-color: hsl(var(--zbx-sell) / 0.25); }
+  100% { background-color: transparent; }
 }
+
+@keyframes livePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 hsl(var(--primary) / 0.4); }
+  70% { transform: scale(1); box-shadow: 0 0 0 8px hsl(var(--primary) / 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 hsl(var(--primary) / 0); }
+}
+
+/* ─── Animation Utilities ───────────────────────────────────────────────── */
+.animate-marquee { animation: marquee 30s linear infinite; }
+.animate-fade-in { animation: fadeIn var(--zbx-animation-speed, 200ms) ease-out forwards; }
+.animate-slide-up { animation: slideUp var(--zbx-animation-speed, 200ms) ease-out forwards; }
+.animate-slide-down { animation: slideDown var(--zbx-animation-speed, 200ms) ease-out forwards; }
+.animate-scale-in { animation: scaleIn var(--zbx-animation-speed, 200ms) ease-out forwards; }
+.animate-pulse-ring { animation: pulse-ring 2s infinite; }
+
+/* ─── Sidebar Style Variants ─────────────────────────────────────────────── */
+[data-sidebar-style="glass"] aside {
+  background: hsl(var(--card) / 0.6) !important;
+  backdrop-filter: blur(var(--zbx-blur, 8px));
+  -webkit-backdrop-filter: blur(var(--zbx-blur, 8px));
+}
+
+[data-sidebar-style="solid"] aside {
+  background: hsl(var(--card)) !important;
+  backdrop-filter: none;
+}
+
+[data-sidebar-style="flat"] aside {
+  background: transparent !important;
+  border-right-color: transparent !important;
+}
+
+/* ─── Table Style Variants ───────────────────────────────────────────────── */
+[data-table-style="striped"] tbody tr:nth-child(even) {
+  background: hsl(var(--muted) / 0.4);
+}
+
+[data-table-style="bordered"] table {
+  border: 1px solid hsl(var(--border));
+}
+
+[data-table-style="bordered"] td, [data-table-style="bordered"] th {
+  border: 1px solid hsl(var(--border) / 0.5);
+}
+
+/* ─── Spacing Scale ─────────────────────────────────────────────────────── */
+/* Uses 4px base grid: 1=4px, 2=8px, 3=12px, 4=16px, 5=20px, 6=24px ... */
+
+/* ─── Z-index Scale ─────────────────────────────────────────────────────── */
+/* Base=0, Elevated=10, Sticky=20, Fixed=30, Overlay=40, Modal=50, Toast=60, Tooltip=70 */

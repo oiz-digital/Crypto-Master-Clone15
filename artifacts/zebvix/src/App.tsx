@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { ThemeProvider } from 'next-themes';
+import { ZebvixThemeProvider } from '@/components/providers/ThemeProvider';
 import { ProtectedRoute } from '@/components/ProtectedRoute';
 
 import LandingPage from '@/pages/landing';

@@ -8,6 +8,7 @@ import {
 } from "../middlewares/rate-limit.middleware";
 import healthRouter from "./health";
 import authRouter from "./auth";
+import { themePublicRouter, themeAdminRouter } from "./theme";
 import userRouter from "./user";
 import marketRouter from "./market";
 import orderRouter from "./order";
@@ -156,5 +157,9 @@ router.use("/v1/admin/loyalty", adminLoyaltyRouter);
 router.use("/v1/admin/referral", adminReferralEngineRouter);
 router.use("/v1/admin/support-tickets", adminSupportTicketsRouter);
 router.use("/v1/admin/promotions", adminPromotionsRouter);
+
+// Theme Engine
+router.use("/v1/theme", themePublicRouter);
+router.use("/v1/admin/theme", themeAdminRouter);
 
 export default router;

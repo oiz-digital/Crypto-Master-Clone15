@@ -161,6 +161,7 @@ const adminLinks: NavGroup[] = [
       { href: "/admin/settings", label: "Exchange Settings", icon: Settings },
       { href: "/admin/settings-history", label: "Settings History", icon: History },
       { href: "/admin/audit-logs", label: "Audit Logs", icon: Cpu },
+      { href: "/admin/theme-center", label: "Design System", icon: CloudCog },
     ]
   },
 ];

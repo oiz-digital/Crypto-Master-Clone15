@@ -12,6 +12,29 @@ export const exchangeSettingsTable = pgTable("exchange_settings", {
   theme: text("theme").notNull().default("dark"),
   supportEmail: text("support_email"),
 
+  // Enterprise Theme Engine — all design tokens configurable from Admin
+  themeConfig: jsonb("theme_config").$type<{
+    mode: "dark" | "light" | "system";
+    preset: string;
+    primaryHsl: string;
+    secondaryHsl: string;
+    accentHsl: string;
+    successHsl: string;
+    warningHsl: string;
+    dangerHsl: string;
+    infoHsl: string;
+    buyHsl: string;
+    sellHsl: string;
+    radius: number;
+    glassOpacity: number;
+    blurStrength: number;
+    animationSpeed: number;
+    fontFamily: string;
+    sidebarStyle: "glass" | "solid" | "flat";
+    cardStyle: "glass" | "solid" | "flat";
+    tableStyle: "default" | "striped" | "bordered";
+  } | null>().default(null),
+
   // Feature flags
   maintenanceMode: boolean("maintenance_mode").notNull().default(false),
   registrationEnabled: boolean("registration_enabled").notNull().default(true),
